@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AcmeBankLoginTest {
 
+    private WebDriver driver;
     @Test
     void configurarWebDriverYAbrirLogin() {
         // 1 y 2. Configurar e inicializar WebDriver para Chrome
@@ -76,5 +77,15 @@ class AcmeBankLoginTest {
                 driver.quit();
             }*/
         }
+    }
+
+    @Test
+    void escenario2CredencialesInvalidas() {
+        driver.findElement(By.id("username")).sendKeys("usuario_incorrecto");
+        driver.findElement(By.id("password")).sendKeys("clave_incorrecta");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText().trim();
+        assertEquals("Credenciales inválidas", mensaje);
     }
 }
