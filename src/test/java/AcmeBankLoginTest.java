@@ -73,9 +73,9 @@ class AcmeBankLoginTest {
             assertEquals("Bienvenido, admin", mensajeObtenido);
         } finally {
             // C) Cerrar la sesión
-            /*if (driver != null) {
+            if (driver != null) {
                 driver.quit();
-            }*/
+            }
         }
     }
 
