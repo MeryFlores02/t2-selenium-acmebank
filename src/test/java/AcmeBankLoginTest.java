@@ -34,7 +34,7 @@ class AcmeBankLoginTest {
             driver.get(resourceUrl.toExternalForm());
 
         } finally {
-            // driver.quit();
+             driver.quit();
         }
     }
 
